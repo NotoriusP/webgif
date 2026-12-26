@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "WebGif — Page Scroll GIF",
+    "description": "Extension name shown in the browser and the store."
+  },
+  "extensionDescription": {
+    "message": "Scrolls a page from top to bottom, captures a frame at each step, and turns the whole scroll into an animated GIF.",
+    "description": "Short extension description."
+  },
+  "actionTitle": {
+    "message": "Create a GIF from the page scroll",
+    "description": "Tooltip for the extension toolbar button."
+  }
+}

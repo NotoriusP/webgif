@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebGif</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon48.png" alt="" width="34" height="34" />
+          <div class="brand-text">
+            <h1>WebGif</h1>
+            <p data-i18n="brand.subtitle">اسکرول کن، گیف متحرک بگیر</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="lang-switch" id="langSwitch" role="group" aria-label="زبان" data-i18n-aria-label="lang.groupLabel">
+            <button type="button" class="lang-btn" id="langFa" data-lang="fa" aria-pressed="true" aria-label="فارسی" data-i18n-aria-label="lang.faAria">FA</button>
+            <button type="button" class="lang-btn" id="langEn" data-lang="en" aria-pressed="false" aria-label="English" data-i18n-aria-label="lang.enAria">EN</button>
+          </div>
+          <span class="version-chip">v1.2</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-card" id="pageCard" aria-live="polite">
+          <div class="page-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
+            </svg>
+          </div>
+          <div class="page-meta">
+            <div class="page-title" id="pageTitle">در حال بررسی صفحه…</div>
+            <div class="page-sub" id="pageInfo">کمی صبر کن</div>
+          </div>
+        </section>
+
+        <section class="preview-card" id="previewCard">
+          <div class="preview-frame" id="previewFrame">
+            <img id="previewImg" class="preview-img" alt="پیش‌نمایش آخرین فریم ضبط‌شده" data-i18n-alt="preview.imgAlt" hidden />
+            <div class="preview-placeholder" id="previewPlaceholder" aria-hidden="true">
+              <div class="mock-window">
+                <div class="mock-bar"><i></i><i></i><i></i></div>
+                <div class="mock-body">
+                  <div class="mock-hero"></div>
+                  <div class="mock-row"><span></span><span></span><span></span></div>
+                  <div class="mock-lines"><b></b><b></b><b></b></div>
+                  <div class="mock-scroll-track"><i></i></div>
+                </div>
+              </div>
+              <p data-i18n="preview.placeholder">پیش‌نمایش زندهٔ ضبط اینجا نمایش داده می‌شود</p>
+            </div>
+            <div class="preview-top">
+              <span class="status-pill" id="statusPill" data-tone="idle">
+                <i class="status-dot"></i><span id="statusPillText">آماده</span>
+              </span>
+              <span class="frame-badge" id="frameBadge" hidden>فریم ۰ از ۰</span>
+            </div>
+            <div class="progress" id="progressWrap" hidden>
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+          <p class="status-text" id="statusText" aria-live="polite">برای شروع، دکمهٔ «ساخت گیف» را بزن.</p>
+        </section>
+
+        <div class="alert" id="errorBox" role="alert" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 9v4M12 17h.01"></path>
+            <path d="M10.3 3.9 2.4 17.5A1.8 1.8 0 0 0 4 20.2h16a1.8 1.8 0 0 0 1.6-2.7L13.7 3.9a1.9 1.9 0 0 0-3.4 0z"></path>
+          </svg>
+          <span id="errorText"></span>
+        </div>
+
+        <form class="settings" id="settingsForm" autocomplete="off" novalidate>
+          <div class="grid-2">
+            <label class="field">
+              <span data-i18n="field.width">پهنای خروجی</span>
+              <select id="width" aria-label="پهنای خروجی گیف" data-i18n-aria-label="field.width.aria" title="عرض اصلی یعنی اندازهٔ واقعی پنجرهٔ مرورگر بدون کوچک‌سازی" data-i18n-title="field.width.title">
+                <option value="480" data-i18n="option.width.480">۴۸۰ پیکسل — سبک</option>
+                <option value="640" data-i18n="option.width.640">۶۴۰ پیکسل</option>
+                <option value="720" data-i18n="option.width.720">۷۲۰ پیکسل — متعادل</option>
+                <option value="960" data-i18n="option.width.960">۹۶۰ پیکسل</option>
+                <option value="1080" selected data-i18n="option.width.1080">۱۰۸۰ پیکسل — پیشنهادی</option>
+                <option value="1280" data-i18n="option.width.1280">۱۲۸۰ پیکسل — بالا</option>
+                <option value="1600" data-i18n="option.width.1600">۱۶۰۰ پیکسل — خیلی بالا</option>
+                <option value="1920" data-i18n="option.width.1920">۱۹۲۰ پیکسل — حداکثر</option>
+                <option value="0" data-i18n="option.width.0">عرض اصلی — کامل</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="field.step">گام اسکرول</span>
+              <select id="stepPercent" aria-label="گام اسکرول" data-i18n-aria-label="field.step.aria">
+                <option value="15" data-i18n="option.step.15">۱۵٪ — فوق‌نرم</option>
+                <option value="20" data-i18n="option.step.20">۲۰٪ — خیلی نرم</option>
+                <option value="25" data-i18n="option.step.25">۲۵٪ — نرم</option>
+                <option value="35" selected data-i18n="option.step.35">۳۵٪ — آرام</option>
+                <option value="50" data-i18n="option.step.50">۵۰٪ — متعادل</option>
+                <option value="65" data-i18n="option.step.65">۶۵٪ — سریع‌تر</option>
+                <option value="80" data-i18n="option.step.80">۸۰٪ — فشرده</option>
+                <option value="100" data-i18n="option.step.100">۱۰۰٪ — کمترین فریم</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="field.speed">سرعت پخش</span>
+              <select id="frameDelay" aria-label="سرعت پخش گیف" data-i18n-aria-label="field.speed.aria">
+                <option value="60" data-i18n="option.speed.60">تند — ۶۰ms</option>
+                <option value="100" data-i18n="option.speed.100">معمولی — ۱۰۰ms</option>
+                <option value="150" selected data-i18n="option.speed.150">آرام — ۱۵۰ms</option>
+                <option value="220" data-i18n="option.speed.220">خیلی آرام — ۲۲۰ms</option>
+                <option value="300" data-i18n="option.speed.300">کند — ۳۰۰ms</option>
+                <option value="450" data-i18n="option.speed.450">کندترین — ۴۵۰ms</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="field.colors">کیفیت رنگ</span>
+              <select id="colors" aria-label="تعداد رنگ‌های گیف" data-i18n-aria-label="field.colors.aria">
+                <option value="256" data-i18n="option.colors.256">۲۵۶ رنگ — بهترین</option>
+                <option value="128" data-i18n="option.colors.128">۱۲۸ رنگ — متعادل</option>
+                <option value="64" data-i18n="option.colors.64">۶۴ رنگ — حجم کمتر</option>
+              </select>
+            </label>
+          </div>
+
+          <details class="advanced" id="advancedBox">
+            <summary>
+              <span data-i18n="advanced.summary">تنظیمات بیشتر</span>
+              <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <div class="advanced-body">
+              <label class="field">
+                <span data-i18n="field.hold">مکث روی فریم آخر</span>
+                <select id="holdMs" aria-label="مدت مکث روی فریم آخر" data-i18n-aria-label="field.hold.aria">
+                  <option value="0" data-i18n="option.hold.0">بدون مکث</option>
+                  <option value="500" data-i18n="option.hold.500">نیم ثانیه</option>
+                  <option value="1000" selected data-i18n="option.hold.1000">یک ثانیه — پیشنهادی</option>
+                  <option value="2000" data-i18n="option.hold.2000">دو ثانیه</option>
+                  <option value="3000" data-i18n="option.hold.3000">سه ثانیه</option>
+                </select>
+              </label>
+              <label class="field">
+                <span data-i18n="field.settle">مکث پس از هر اسکرول (فرصت بارگذاری)</span>
+                <select id="settleMs" aria-label="مکث پس از هر اسکرول برای بارگذاری کامل" data-i18n-aria-label="field.settle.aria">
+                  <option value="300" data-i18n="option.settle.300">سریع — ۳۰۰ms</option>
+                  <option value="500" selected data-i18n="option.settle.500">معمولی — ۵۰۰ms</option>
+                  <option value="800" data-i18n="option.settle.800">آرام — ۸۰۰ms</option>
+                  <option value="1200" data-i18n="option.settle.1200">خیلی آرام — ۱۲۰۰ms</option>
+                </select>
+              </label>
+              <div class="toggles">
+                <label class="toggle-row">
+                  <span data-i18n="toggle.dither">دیترینگ گرادیان (کیفیت رنگ بالاتر)</span>
+                  <input type="checkbox" id="dither" class="switch" />
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="toggle.loop">پخش حلقهٔ بی‌پایان</span>
+                  <input type="checkbox" id="loop" class="switch" />
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="toggle.hideScrollbar">مخفی کردن اسکرول‌بار در گیف</span>
+                  <input type="checkbox" id="hideScrollbar" class="switch" />
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="toggle.restoreScroll">برگرداندن صفحه به جای اولش</span>
+                  <input type="checkbox" id="restoreScroll" class="switch" />
+                </label>
+                <label class="toggle-row">
+                  <span data-i18n="toggle.autoDownload">دانلود خودکار پس از ساخت</span>
+                  <input type="checkbox" id="autoDownload" class="switch" />
+                </label>
+              </div>
+            </div>
+          </details>
+
+          <div class="estimate" id="estimate" aria-live="polite">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="estimateText">در حال محاسبهٔ تخمین…</span>
+          </div>
+
+          <div class="actions" id="captureActions">
+            <button type="button" class="btn btn-primary" id="startBtn" disabled>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="5" width="19" height="14" rx="3"></rect>
+                <path d="M7 5v14M17 5v14M2.5 9.5h4.5M2.5 14.5h4.5M17 9.5h4.5M17 14.5h4.5"></path>
+              </svg>
+              <span id="startBtnText">ساخت گیف</span>
+            </button>
+            <button type="button" class="btn btn-danger" id="cancelBtn" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18"></path>
+              </svg>
+              <span id="cancelBtnText">لغو ضبط</span>
+            </button>
+          </div>
+          <p class="hint" id="hint" data-i18n="hint">تا پایان ضبط، این پنجره را باز نگه دار و روی صفحه کلیک نکن.</p>
+        </form>
+
+        <section class="result-card" id="resultCard" hidden>
+          <div class="result-head">
+            <h2 data-i18n="result.title">گیف آماده شد</h2>
+            <span class="result-meta" id="resultMeta"></span>
+          </div>
+          <div class="result-preview">
+            <img id="resultImg" alt="گیف ساخته‌شده از اسکرول صفحه" data-i18n-alt="result.imgAlt" />
+          </div>
+          <p class="result-note" id="resultNote"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="downloadBtn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path>
+              </svg>
+              <span data-i18n="btn.download">دانلود گیف</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="againBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span data-i18n="btn.newGif">گیف جدید</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

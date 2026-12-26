@@ -1,0 +1,11 @@
+{
+  "name": "webgif-extension",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension that scrolls a page and turns the scroll into an animated GIF (Persian and English UI).",
+  "scripts": {
+    "test": "node --test test/",
+    "icons": "python tools/make_icons.py"
+  }
+}

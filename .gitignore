@@ -1,0 +1,12 @@
+# Internal / local only
+.opencode/
+.pinpoint/
+node_modules/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS junk
+Thumbs.db
+.DS_Store
