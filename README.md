@@ -7,6 +7,8 @@
   <img alt="حریم خصوصی: کاملاً محلی" src="https://img.shields.io/badge/privacy-100%25%20local-brightgreen">
 </p>
 
+<p align="center"><strong>فارسی</strong> | <a href="README.en.md">English</a></p>
+
 یک افزونهٔ مرورگرهای مبتنی‌بر کرومیوم (Manifest V3) برای کروم و اج که صفحه را از بالا تا پایین اسکرول می‌کند، در هر مرحله از نمای فعلی عکس می‌گیرد و در پایان یک **گیف متحرک کامل** می‌سازد و دانلود می‌کند.
 
 **لینک‌ها:** [مخزن GitHub](https://github.com/NotoriusP/webgif) · [صفحهٔ معرفی](https://notoriusp.github.io/webgif/) · [سیاست حریم خصوصی](https://notoriusp.github.io/webgif/edge/privacy-policy.html) · [دانلود مستقیم webgif-1.2.0.zip](https://github.com/NotoriusP/webgif/releases/download/v1.2.0/webgif-1.2.0.zip)
