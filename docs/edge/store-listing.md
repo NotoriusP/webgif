@@ -13,39 +13,27 @@
 
 ## Full description (English)
 
-WebGif turns the scroll of any webpage into a complete animated GIF. Open a long article, a landing page, or a changelog, click the WebGif icon, press one button, and the page scrolls from top to bottom while frames are captured at every step. At the end the frames are assembled into a single looping GIF and saved to your Downloads folder.
+WebGif turns a long webpage into an animated GIF. Open the page you want to capture, click the WebGif icon, and select "Create GIF". The extension then scrolls the page from top to bottom, taking a screenshot at each step, and stitches the frames into a single GIF file, which is saved to your Downloads folder.
 
-Features:
-- Automatic top-to-bottom scrolling with even steps, so no section is skipped
-- High-quality output: width up to 1920 px or the original window width, up to 256 colors per frame, and optional Floyd–Steinberg dithering for smooth gradients
-- Slow and smooth motion options: scroll step from 15% to 100% of the window height, playback delay up to 450 ms per frame, and configurable settle time after each scroll for lazy-loaded content
-- Live preview of captured frames, progress bar, and frame counter
-- Encoding runs in a background Web Worker, so the popup stays responsive
-- Optional scrollbar hiding, automatic restoration of the page's original scroll position, and one-shot or infinite looping
-- Safe cancel: stopping or even closing the popup restores the page to its previous state
-- Clear messages for pages that cannot be captured (such as internal browser pages) or have no scrollable content
+You don't have to stick with the default settings. You can change how far the page scrolls between frames (from 15% to 100% of the window height), how fast the GIF plays back (up to 450 ms per frame), and whether it plays once or loops. Output quality is adjustable too: a width from 480 to 1920 pixels or the window's original width, up to 256 colors in each frame, and optional dithering for smoother color transitions on pages with gradients. If a page loads more content as you scroll, you can add a pause after each step so the new content has time to appear. There's also an option to hide the scrollbar while recording, so it doesn't show up in the GIF.
 
-Privacy: WebGif works entirely on your device. Captured frames never leave the browser, the GIF is encoded locally, and the extension has no servers, no analytics, and no network requests. It requests only four permissions: activeTab, scripting, storage, and downloads.
+While recording, you can see a preview of the frames captured so far, a progress bar, and a frame counter, so you always know where the recording has reached. If you change your mind midway, cancel the recording or simply close the popup — the page is automatically returned to where it was before. On pages that can't be captured, such as internal browser pages or pages with nothing to scroll, WebGif shows a clear message explaining why recording didn't start.
 
-Note: keep the popup open until recording finishes; Chromium limits visible-tab captures to about two per second, so recording a long page takes a little time.
+Everything happens locally in your browser. The captured frames never leave your device, the GIF is encoded on the spot in the background so the popup stays responsive, and there are no servers, accounts, ads, or tracking. WebGif only asks for the permissions it needs: access to the current tab when you click the button, permission to scroll and capture that tab, local storage for your settings, and permission to save the finished GIF to your Downloads folder.
+
+One small thing to keep in mind: keep the popup open until recording finishes. Browsers limit how often a visible tab can be captured — about twice a second — so recording a very long page takes a little while.
 
 ## توضیح کامل (فارسی)
 
-WebGif اسکرول صفحه را به یک گیف متحرک کامل تبدیل می‌کند. یک مقالهٔ طولانی، صفحهٔ فرود یا صفحهٔ تغییرات را باز کنید، روی آیکون WebGif بزنید و دکمهٔ «ساخت گیف» را فشار دهید؛ صفحه از بالا تا پایین اسکرول می‌شود، از هر مرحله عکس گرفته می‌شود و در پایان همهٔ فریم‌ها به یک گیف حلقوی تبدیل و در پوشهٔ Downloads ذخیره می‌شوند.
+وب‌گیف صفحه‌های وب طولانی را به یک گیف متحرک تبدیل می‌کند. صفحه را باز کنید، روی آیکون وب‌گیف بزنید و «ساخت گیف» را انتخاب کنید؛ افزونه صفحه را از بالا تا پایین اسکرول می‌کند، در هر مرحله از بخش دیده‌شده عکس می‌گیرد و در پایان همه عکس‌ها را در یک فایل گیف کنار هم می‌گذارد. فایل نهایی در پوشه دانلودهای شما ذخیره می‌شود.
 
-امکانات:
-- اسکرول خودکار از بالا تا پایین با فاصله‌های یکنواخت، بدون جا افتادن بخش‌های میانی
-- خروجی باکیفیت: عرض تا ۱۹۲۰ پیکسل یا عرض اصلی پنجره، پالت اختصاصی هر فریم تا ۲۵۶ رنگ و دیترینگ فلوید–اشتاینبرگ برای گرادیان‌های نرم
-- حرکت آرام و نرم: گام اسکرول از ۱۵٪ تا ۱۰۰٪ ارتفاع پنجره، سرعت پخش تا ۴۵۰ میلی‌ثانیه برای هر فریم و مکث قابل‌تنظیم پس از هر اسکرول برای بارگذاری محتوای تنبل
-- پیش‌نمایش زندهٔ فریم‌ها، نوار پیشرفت و شمارندهٔ فریم
-- فشرده‌سازی گیف در Web Worker جداگانه؛ رابط کاربری هنگام کار فریز نمی‌شود
-- مخفی‌کردن اختیاری اسکرول‌بار، برگرداندن خودکار صفحه به موقعیت اولیه و پخش یک‌باره یا بی‌پایان
-- توقف امن: با لغو ضبط یا حتی بستن پنجرهٔ افزونه، صفحه به حالت قبل برمی‌گردد
-- پیام‌های روشن برای صفحه‌های غیرقابل‌ضبط (مثل صفحات داخلی مرورگر) یا صفحه‌های بدون اسکرول
+لازم نیست تنظیمات پیش‌فرض بماند. می‌توانید مشخص کنید اسکرول با چه فاصله‌ای انجام شود، گیف با چه سرعتی پخش شود و یک بار پخش شود یا پشت سر هم تکرار شود. کیفیت خروجی هم قابل تنظیم است: عرض گیف از ۴۸۰ تا ۱۹۲۰ پیکسل یا برابر با عرض اصلی پنجره، با حداکثر ۲۵۶ رنگ، و گزینه دیترینگ برای نرم‌تر شدن تغییر رنگ‌ها در صفحه‌هایی با پس‌زمینه‌های گرادیانی. اگر صفحه هنگام اسکرول محتوای تازه نشان می‌دهد، می‌توانید بین هر حرکت مکث بگذارید تا محتوای تازه فرصت بارگذاری داشته باشد. اگر نمی‌خواهید نوار اسکرول در عکس‌ها دیده شود، می‌توانید آن را موقع ضبط موقت پنهان کنید.
 
-حریم خصوصی: WebGif کاملاً روی دستگاه شما کار می‌کند. فریم‌های گرفته‌شده از مرورگر خارج نمی‌شوند، گیف به‌صورت محلی رمزگذاری می‌شود و افزونه هیچ سرور، تحلیلی یا درخواست شبکه‌ای ندارد. فقط چهار مجوز درخواست می‌شود: activeTab، scripting، storage و downloads.
+موقع ضبط، پیش‌نمایش عکس‌های گرفته‌شده و پیشرفت کار را می‌بینید و می‌دانید ضبط کجای صفحه رسیده است. اگر وسط کار نظرتان عوض شد، کافی است ضبط را لغو کنید یا پنجره افزونه را ببندید؛ صفحه به‌صورت خودکار به موقعیت قبلی‌اش برمی‌گردد. در صفحه‌هایی مثل صفحات داخلی مرورگر که ضبط آن‌ها ممکن نیست، افزونه پیام روشنی می‌دهد که چرا ضبط شروع نشده است.
 
-نکته: تا پایان ضبط پنجرهٔ افزونه را باز نگه دارید؛ کرومیوم عکس‌گرفتن از تب فعال را به حدود دو بار در ثانیه محدود می‌کند، بنابراین ضبط صفحه‌های طولانی کمی زمان می‌برد.
+اطلاعات شما روی دستگاه خودتان می‌ماند. گرفتن عکس از صفحه و ساختن گیف همه داخل مرورگر انجام می‌شود و هیچ فایلی به سروری فرستاده نمی‌شود؛ افزونه حساب کاربری، تبلیغ یا ردیابی هم ندارد. دسترسی آن هم به تب فعلی، ذخیره تنظیمات شما و دانلود گیف نهایی محدود است.
+
+یک نکته کوچک: تا وقتی ضبط تمام نشده، پنجره افزونه را باز نگه دارید. مرورگر گرفتن عکس از صفحه را محدود کرده است و به همین دلیل ضبط یک صفحه خیلی طولانی کمی طول می‌کشد.
 
 ## Single purpose (Privacy page)
 
@@ -81,25 +69,20 @@ WebGif اسکرول صفحه را به یک گیف متحرک کامل تبدی�
 
 ## Notes for certification (برای بازبین‌ها)
 
-> WebGif is a fully local extension. It scrolls the active page, captures frames,
-> and builds the animated GIF in the browser using a Web Worker. No data leaves
-> the device; no account, login, or remote code is involved.
->
-> How to test:
-> 1. Open any long public article page (e.g., a Wikipedia article).
-> 2. Click the WebGif toolbar icon.
-> 3. Keep the default settings and click "Create GIF" (in Persian UI: «ساخت گیف»).
->    After a few seconds the GIF downloads automatically and appears in the popup.
-> 4. Optional: use the FA/EN switch at the top of the popup to change the UI
->    language; the choice is saved locally.
->
-> Permissions:
-> - activeTab / scripting: scroll and capture the active tab only after the user
->   clicks the extension button.
-> - storage: save settings and the chosen UI language locally.
-> - downloads: save the finished GIF to the Downloads folder.
->
-> No login or test account is required.
+WebGif is a fully local extension. It scrolls the active page, captures frames while scrolling, and builds the animated GIF entirely in the browser. No data leaves the device, and there is no account, login, or remote code.
+
+How to test:
+1. Open any long public article page (for example, a Wikipedia article).
+2. Click the WebGif icon in the toolbar.
+3. Keep the default settings and click "Create GIF" (in the Persian UI: «ساخت گیف»). The page scrolls automatically; after a few seconds the finished GIF is downloaded to the Downloads folder and shown in the popup.
+4. Optional: use the FA/EN switch at the top of the popup to change the interface language. The choice is saved locally.
+
+Permissions:
+- activeTab / scripting: scroll and capture the active tab, only after the user clicks the extension button.
+- storage: save settings and the chosen interface language locally.
+- downloads: save the finished GIF to the Downloads folder.
+
+No login or test account is required.
 
 ## چیزهایی که باید قبل از ارسال آماده شود
 
