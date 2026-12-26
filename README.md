@@ -2,6 +2,8 @@
 
 یک افزونهٔ کروم (Manifest V3) که صفحه را از بالا تا پایین اسکرول می‌کند، در هر مرحله از نمای فعلی عکس می‌گیرد و در پایان یک **گیف متحرک کامل** می‌سازد و دانلود می‌کند.
 
+**لینک‌ها:** [مخزن GitHub](https://github.com/NotoriusP/webgif) · [صفحهٔ معرفی](https://notoriusp.github.io/webgif/) · [سیاست حریم خصوصی](https://notoriusp.github.io/webgif/edge/privacy-policy.html) · [دانلود مستقیم webgif-1.2.0.zip](https://github.com/NotoriusP/webgif/releases/download/v1.2.0/webgif-1.2.0.zip)
+
 | حالت آماده | در حال ضبط | خروجی |
 | --- | --- | --- |
 | ![حالت آماده](docs/screenshots/popup-light.png) | ![در حال ضبط](docs/screenshots/capturing.png) | ![خروجی](docs/screenshots/result.png) |

@@ -66,7 +66,7 @@ WebGif اسکرول صفحه را به یک گیف متحرک کامل تبدی�
 
 - **Are you using remote code?** No, I am not using remote code.
 - **What user data do you plan to collect?** None — no personal data, no browsing history, no page content, no analytics. Page frames and the GIF are processed only locally in the browser and are never transmitted.
-- **Privacy policy URL:** ⬅️ آدرس عمومی صفحهٔ سیاست حریم خصوصی را اینجا بگذارید (پیش‌نویس: `docs/edge/privacy-policy.md`؛ می‌تواند روی GitHub Pages یا سایت شخصی میزبانی شود).
+- **Privacy policy URL:** `https://notoriusp.github.io/webgif/edge/privacy-policy.html` (صفحهٔ HTML دوزبانه روی GitHub Pages؛ منبع: `docs/edge/privacy-policy.html`)
 
 ## Properties (پیشنهادی)
 
@@ -81,24 +81,32 @@ WebGif اسکرول صفحه را به یک گیف متحرک کامل تبدی�
 
 ## Notes for certification (برای بازبین‌ها)
 
-> WebGif has no login, no backend and makes no network requests.
+> WebGif is a fully local extension. It scrolls the active page, captures frames,
+> and builds the animated GIF in the browser using a Web Worker. No data leaves
+> the device; no account, login, or remote code is involved.
 >
 > How to test:
-> 1. Load the extension and open any ordinary long webpage (for example a long Wikipedia article or a news page).
-> 2. Click the WebGif toolbar icon. The popup shows the estimated frame count and capture time.
-> 3. Click the "ساخت گیف" (Create GIF) button and keep the popup open while the page scrolls from top to bottom automatically. Frames are captured with the `activeTab` permission granted by the click.
-> 4. When recording finishes, the GIF preview appears in the popup and the file is saved to Downloads automatically (a manual download button is also available).
-> 5. Optional checks: click "لغو ضبط" (Cancel) during capture — the page returns to its starting scroll position; open a page with no scrollable content — a Persian message explains there is nothing to capture.
+> 1. Open any long public article page (e.g., a Wikipedia article).
+> 2. Click the WebGif toolbar icon.
+> 3. Keep the default settings and click "Create GIF" (in Persian UI: «ساخت گیف»).
+>    After a few seconds the GIF downloads automatically and appears in the popup.
+> 4. Optional: use the FA/EN switch at the top of the popup to change the UI
+>    language; the choice is saved locally.
 >
-> Note: Chromium limits `captureVisibleTab` to about two calls per second, so a 15–20 frame capture takes roughly 10–20 seconds. The popup being closed mid-capture restores the page and ends the recording. All UI text is Persian (RTL).
+> Permissions:
+> - activeTab / scripting: scroll and capture the active tab only after the user
+>   clicks the extension button.
+> - storage: save settings and the chosen UI language locally.
+> - downloads: save the finished GIF to the Downloads folder.
 >
-> Screenshots/logo are provided in the listing; the product UI is in Persian.
+> No login or test account is required.
 
 ## چیزهایی که باید قبل از ارسال آماده شود
 
 - [x] لوگوی فروشگاه: `docs/edge/logo-300.png` (۳۰۰×۳۰۰) — برای هر دو ردیف fa و en
 - [x] اسکرین‌شات‌های ۱۲۸۰×۸۰۰: `docs/edge/edge-screenshot-1.png`، `edge-screenshot-2.png` (فارسی) و `edge-screenshot-en.png` (انگلیسی)
 - [x] پیش‌نویس سیاست حریم خصوصی: `docs/edge/privacy-policy.md`
-- [ ] میزبانی عمومی `docs/edge/privacy-policy.html` (یا `privacy-policy.md`) و گذاشتن URL در Privacy page — نسخهٔ آمادهٔ HTML برای GitHub Pages: `docs/edge/privacy-policy.html` (نامش را `index.html` بگذار و در ریشهٔ یک ریپوی عمومی قرار بده)
+- [x] میزبانی عمومی سیاست حریم خصوصی: `docs/edge/privacy-policy.html` روی GitHub Pages → <https://notoriusp.github.io/webgif/edge/privacy-policy.html> (صفحهٔ معرفی: <https://notoriusp.github.io/webgif/>؛ مخزن: <https://github.com/NotoriusP/webgif>)
+- [ ] گذاشتن URL سیاست حریم خصوصی در Partner Center → Privacy → Privacy policy URL
 - [ ] جای‌گذاری توضیح‌ها و توجیه مجوزها در Partner Center (برای هر دو ردیف زبان؛ توجیه مجوزها انگلیسی نوشته شده و برای هر دو ردیف قابل استفاده است)
 - [ ] آپلود `dist/webgif-1.2.0.zip`

@@ -62,7 +62,7 @@
 | `minimum_chrome_version: "111"` | ✅ در فهرست فیلدهای پشتیبانی‌شدهٔ Edge است |
 | لوگوی فروشگاه ۳۰۰×۳۰۰ | ✅ ساخته شد: `docs/edge/logo-300.png` |
 | متن فروشگاه (توضیح ≥ ۲۵۰ کاراکتر، هدف واحد، توجیه مجوزها، یادداشت تست) | ✅ پیش‌نویس: `docs/edge/store-listing.md` |
-| سیاست حریم خصوصی | ✅ پیش‌نویس: `docs/edge/privacy-policy.md` (باید در یک URL عمومی قرار بگیرد) |
+| سیاست حریم خصوصی | ✅ میزبانی شد: <https://notoriusp.github.io/webgif/edge/privacy-policy.html> (منبع: `docs/edge/privacy-policy.html`؛ صفحهٔ معرفی: <https://notoriusp.github.io/webgif/>) |
 | اسکرین‌شات‌های ۱۲۸۰×۸۰۰ یا ۶۴۰×۴۸۰ | ✅ ساخته شد: `docs/edge/edge-screenshot-1.png`، `edge-screenshot-2.png` و `edge-screenshot-en.png` (کامپوزیت ۱۲۸۰×۸۰۰ از نماهای واقعی نسخهٔ ۱٫۲٫۰؛ با `python tools/make_store_shots.py` بازتولید می‌شوند) |
 | پیام‌های UI: اشاره به `chrome://extensions` و «فروشگاه کروم» | ✅ اصلاح شد: حالا هم `chrome://extensions` و هم `edge://extensions` و «فروشگاه‌های افزونه» به‌صورت خنثی ذکر می‌شوند (فارسی و انگلیسی) |
 | حساب Partner Center با کشور مجاز | ❌ مانع اصلی برای ایران |
@@ -74,13 +74,15 @@
 - `docs/edge/edge-screenshot-2.png` — اسکرین‌شات ۱۲۸۰×۸۰۰ (نتیجهٔ گیف + تنظیمات بیشتر، فارسی)
 - `docs/edge/edge-screenshot-en.png` — اسکرین‌شات ۱۲۸۰×۸۰۰ برای ردیف انگلیسی (رابط EN)
 - `docs/edge/store-listing.md` — متن‌های آمادهٔ Partner Center (توضیح فارسی/انگلیسی، هدف واحد، توجیه مجوزها، پاسخ‌های Privacy، تگ‌های جست‌وجو، یادداشت گواهی)
-- `docs/edge/privacy-policy.md` — پیش‌نویس سیاست حریم خصوصی دوزبانه
+- `docs/edge/privacy-policy.html` — نسخهٔ HTML دوزبانهٔ سیاست حریم خصوصی (روی GitHub Pages زنده است: <https://notoriusp.github.io/webgif/edge/privacy-policy.html>)
+- `docs/edge/privacy-policy.md` — متن مرجع سیاست حریم خصوصی دوزبانه
 - `tools/make_store_shots.py` — بازتولید اسکرین‌شات‌های فروشگاه
 - `dist/webgif-1.2.0.zip` — بستهٔ آمادهٔ آپلود (شامل `_locales` و `lib/i18n.js`)
+- مخزن GitHub: <https://github.com/NotoriusP/webgif> (شامل افزونه، مستندات و ریلیز `v1.2.0`)
 
 ## قدم‌های بعدی پیشنهادی
 
-- میزبانی `docs/edge/privacy-policy.md` روی GitHub Pages/سایت و گرفتن URL عمومی.
+- گذاشتن URL سیاست حریم خصوصی (<https://notoriusp.github.io/webgif/edge/privacy-policy.html>) در Partner Center → Privacy → Privacy policy URL، سپس Store listings → Publish.
 - تصمیم دربارهٔ مسیر توزیع (استور با کشور مجاز یا توزیع مستقیم).
 
 ## راهنمای سریع ثبت‌نام با GitHub (برای کاربر)
