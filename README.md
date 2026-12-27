@@ -11,7 +11,7 @@
 
 یک افزونهٔ مرورگرهای مبتنی‌بر کرومیوم (Manifest V3) برای کروم و اج که صفحه را از بالا تا پایین اسکرول می‌کند، در هر مرحله از نمای فعلی عکس می‌گیرد و در پایان یک **گیف متحرک کامل** می‌سازد و دانلود می‌کند.
 
-**لینک‌ها:** [مخزن GitHub](https://github.com/NotoriusP/webgif) · [صفحهٔ معرفی](https://notoriusp.github.io/webgif/) · [سیاست حریم خصوصی](https://notoriusp.github.io/webgif/edge/privacy-policy.html) · [دانلود مستقیم webgif-1.2.0.zip](https://github.com/NotoriusP/webgif/releases/download/v1.2.0/webgif-1.2.0.zip)
+**لینک‌ها:** [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/webgif-%E2%80%94-page-scroll-gif/ndlceelapfimjpeajaamkhfaaebpoheo) · [مخزن GitHub](https://github.com/NotoriusP/webgif) · [صفحهٔ معرفی](https://notoriusp.github.io/webgif/) · [سیاست حریم خصوصی](https://notoriusp.github.io/webgif/edge/privacy-policy.html) · [دانلود مستقیم webgif-1.2.0.zip](https://github.com/NotoriusP/webgif/releases/download/v1.2.0/webgif-1.2.0.zip)
 
 ## نمونهٔ خروجی
 
@@ -53,18 +53,22 @@
 
 ## نصب
 
-### روش ۱: بارگذاری پوشه (برای توسعه یا استفادهٔ شخصی)
+### روش ۱: Microsoft Edge Add-ons (پیشنهادی)
+
+از صفحهٔ افزونه در [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/webgif-%E2%80%94-page-scroll-gif/ndlceelapfimjpeajaamkhfaaebpoheo) روی **Get** بزنید؛ افزونه نصب و به‌روزرسانی‌های بعدی خودکار دریافت می‌شوند.
+
+### روش ۲: بارگذاری پوشه (برای توسعه یا استفادهٔ شخصی)
 
 1. در کروم به `chrome://extensions` برو.
 2. کلید **Developer mode** را روشن کن.
 3. روی **Load unpacked** بزن و پوشهٔ پروژه (`D:\New_work\WebGif`) را انتخاب کن.
 4. آیکون WebGif را در نوار ابزار پین کن (آیکون پازل → Pin).
 
-### روش ۲: فایل بسته‌بندی‌شده
+### روش ۳: فایل بسته‌بندی‌شده
 
 فایل `dist/webgif-1.2.0.zip` را از حالت فشرده خارج کن و پوشهٔ حاصل را با **Load unpacked** بارگذاری کن.
 
-> این افزونه برای Microsoft Edge Add-ons ارسال شده و در حال بررسی است؛ لینک استور پس از انتشار در همین صفحه قرار می‌گیرد. در Chrome Web Store هنوز منتشر نشده است، پس برای نصب فعلاً از یکی از روش‌های بالا استفاده کنید.
+> WebGif در Chrome Web Store هنوز منتشر نشده است؛ در کروم از روش ۲ یا ۳ استفاده کنید.
 
 ## استفاده
 

@@ -11,7 +11,7 @@
 
 A browser extension for Chromium-based browsers (Manifest V3) — Chrome and Edge — that scrolls a page from top to bottom, takes a screenshot at each step, and turns the frames into a **complete animated GIF** that downloads to your machine.
 
-**Links:** [GitHub repository](https://github.com/NotoriusP/webgif) · [Landing page](https://notoriusp.github.io/webgif/) · [Privacy policy](https://notoriusp.github.io/webgif/edge/privacy-policy.html) · [Direct download: webgif-1.2.0.zip](https://github.com/NotoriusP/webgif/releases/download/v1.2.0/webgif-1.2.0.zip)
+**Links:** [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/webgif-%E2%80%94-page-scroll-gif/ndlceelapfimjpeajaamkhfaaebpoheo) · [GitHub repository](https://github.com/NotoriusP/webgif) · [Landing page](https://notoriusp.github.io/webgif/) · [Privacy policy](https://notoriusp.github.io/webgif/edge/privacy-policy.html) · [Direct download: webgif-1.2.0.zip](https://github.com/NotoriusP/webgif/releases/download/v1.2.0/webgif-1.2.0.zip)
 
 ## Sample output
 
@@ -47,18 +47,22 @@ A browser extension for Chromium-based browsers (Manifest V3) — Chrome and Edg
 
 ## Installation
 
-### Method 1: Load unpacked (development or personal use)
+### Method 1: Microsoft Edge Add-ons (recommended)
+
+Open WebGif on [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/webgif-%E2%80%94-page-scroll-gif/ndlceelapfimjpeajaamkhfaaebpoheo) and click **Get** — the extension installs with automatic updates.
+
+### Method 2: Load unpacked (development or personal use)
 
 1. Open `chrome://extensions` in Chrome (or `edge://extensions` in Edge).
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and select the project folder (or the extracted zip).
 4. Pin the WebGif icon to the toolbar (puzzle icon → Pin).
 
-### Method 2: Packaged file
+### Method 3: Packaged file
 
 Download `webgif-1.2.0.zip` from the [releases page](https://github.com/NotoriusP/webgif/releases/tag/v1.2.0), extract it, and load the resulting folder with **Load unpacked** as above.
 
-> WebGif has been submitted to Microsoft Edge Add-ons and is currently in review; the store link will be added here once it's published. It is not published on the Chrome Web Store yet, so for now use one of the methods above.
+> WebGif is not published on the Chrome Web Store yet; in Chrome, use method 2 or 3.
 
 ## Usage
 
